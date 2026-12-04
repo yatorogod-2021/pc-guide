@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симулятор создания ПК</title>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Симулятор создания ПК</h1>
+        <hr>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Текст про сборку ПК...</h2>
+            <p>Сборка компьютера — это не страшно, если видеть, из чего он состоит. В этом симуляторе мы показываем два реальных примера: классическую сборку на процессоре Intel и альтернативную на AMD Ryzen.</p>
+        </section>
+
+        <!-- Окно 1: Intel -->
+        <section class="build-container">
+            <h2>Сборка на Intel</h2>
+            <p>Классика для игр и работы. Обрати внимание на расположение кулера и оперативной памяти.</p>
+            
+            <div class="blender-window">
+                <!-- Сюда будет загружаться 3D-модель Intel -->
+                <model-viewer src="/models/intel_pc.glb" alt="3D модель ПК на Intel" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
+            </div>
+        </section>
+
+        <!-- Окно 2: Ryzen -->
+        <section class="build-container">
+            <h2>Сборка на AMD Ryzen</h2>
+            <p>Отличный выбор для максимума производительности. У AMD крепление кулера отличается от Intel.</p>
+            
+            <div class="blender-window">
+                <!-- Сюда будет загружаться 3D-модель Ryzen -->
+                <model-viewer src="/models/ryzen_pc.glb" alt="3D модель ПК на Ryzen" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
+            </div>
+        </section>
+
+        <section class="outro">
+            <h2>Завершение...</h2>
+            <p>Теперь ты знаешь, как выглядят современные сборки на Intel и AMD. Удачи в сборке!</p>
+        </section>
+    </main>
+</body>
+</html>
