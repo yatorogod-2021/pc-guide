@@ -14,5 +14,5 @@ app.get('/api/models', (req, res) => {
 
 const PORT = 3000;
 app.listen(PORT, () => {
-    console.log('Сервер запущен: https://localhost:${PORT}');
+    console.log('Сервер запущен: http://localhost:' + PORT);
 });
