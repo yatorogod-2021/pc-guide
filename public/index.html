@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Симулятор создания ПК</title>
+    <title>Руководство по сборке ПК.</title>
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Симулятор создания ПК</h1>
+        <h1>Руководство по сборке ПК.</h1>
         <hr>
     </header>
 
@@ -21,28 +21,36 @@
 
         <!-- Окно 1: Intel -->
         <section class="build-container">
-            <h2> Intel: </h2>
-            <p>Intel — это проверенный путь. Сокет LGA1700 имеет ножки на материнской плате, а у процессора — плоские контакты. При установке вы должны аккуратно опустить процессор в гнездо и прижать рычажком. Кулер крепится на стандартные отверстия вокруг сокета.</p>
-            <p><strong>Что важно знать:</strong> процессоры с индексом F (например, i5-12400F) идут без встроенной графики — без видеокарты ПК не запустится.</p>
-            <div class="blender-window">
-            <model-viewer src="/models/intel_pc.glb" poster="/placeholder.jpg" alt="3D модель ПК на Intel" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
-            </div>
-        </section>
+    <h2>Сборка на Intel — что куда вставляется и какой провод куда идёт</h2>
+    <ul>
+        <li><strong>Кулер:</strong> термопасту наносите горошиной, радиатор сверху, <strong>4 винта по диагонали (сначала все слегка, потом затягиваете).</strong></li>
+        <li><strong>Память:</strong> планки в слоты 2 и 4 до щелчка — так работает двухканальное соединение.</li>
+        <li><strong>Материнская плата:</strong> прикручиваете на стойки в корпус, сразу выводите кабели передней панели.</li>
+        <li><strong>Накопитель:</strong> M.2 вставляется в разъём под углом, потом прижимается винтом. SATA-диск — два кабеля: данные в плату, питание в блок.</li>
+        <li><strong>Видеокарта:</strong> в верхний слот PCIe до щелчка, планку прикручиваете.</li>
+        <li><strong>Провода питания:</strong> главный 24-pin — в правый край платы. 8-pin (4+4) — в верхний левый угол (это питание процессора). 8-pin (6+2) — в видеокарту. SATA-питание — в диски.</li>
+    </ul>
+    <p><strong>Почему у видеокарты (6+2) пин, а у блока 6 пин:</strong> блок питания выдаёт 6-pin или 8-pin PCIe. Видеокарте нужен 8-pin, поэтому кабель делают разъёмным: 6+2. Вы подключаете 6 пин, затем докладываете 2 пин — получается 8. Если видеокарте хватает 6 пин, второй кусок просто остаётся висеть.</p>
+    <div class="blender-window">
+        <model-viewer src="/models/intel_pc.glb" poster="/sooon.jpg" alt="3D модель ПК на Intel" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
+    </div>
+</section>
 
-        <!-- Окно 2: Ryzen -->
-        <section class="build-container">
-            <h2>AMD: </h2>
-            <p>Ryzen — выбор тех, кто хочет максимум за свои деньги. Ножки находятся на самом процессоре, а на материнской плате — отверстия. Это требует аккуратности. Кулер крепится на две скобы, которые цепляются за пластиковые ушки вокруг сокета.</p>
-            <p><strong>Что важно знать:</strong> Платформа очень чувствительна к частоте памяти.</p>
-    <       <div class="blender-window">
-        <model-viewer src="/models/ryzen_pc.glb" poster="/placeholder.jpg" alt="3D модель ПК на Ryzen" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
-            </div>
-        </section>
-
-        <section class="outro">
-            <h2>Завершение...</h2>
-            <p>Теперь ты знаешь, как выглядят современные сборки на Intel и AMD. Удачи в сборке!</p>
-        </section>
+<section class="build-container">
+    <h2>Сборка на AMD Ryzen — что куда вставляется и какой провод куда идёт</h2>
+    <ul>
+        <li><strong>Кулер:</strong> термопаста, радиатор сверху, скобы цепляете за ушки сокета (сначала одну сторону, потом вторую).</li>
+        <li><strong>Память:</strong> слоты 2 и 4, до щелчка.</li>
+        <li><strong>Материнская плата:</strong> на стойки, кабели передней панели — в разъёмы внизу платы.</li>
+        <li><strong>Накопитель:</strong> M.2 под углом, затем винт. SATA — данные в плату, питание в блок.</li>
+        <li><strong>Видеокарта:</strong> верхний PCIe, планку к корпусу.</li>
+        <li><strong>Провода питания:</strong> 24-pin в плату, 8-pin (4+4) CPU в верхний левый угол, 8-pin (6+2) в видеокарту, SATA в диски.</li>
+    </ul>
+    <p><strong>Разница по проводам и посадке:</strong> у Intel ножки на материнке — процессор плоский, согнуть сложнее. У AMD ножки на процессоре — аккуратность важнее. Кулер: Intel — 4 винта, AMD — скобы-защёлки. Питание одинаковое: 24-pin, 8-pin CPU, 8-pin PCIe (6+2), SATA.</p>
+    <div class="blender-window">
+        <model-viewer src="/models/ryzen_pc.glb" poster="/soon.jpg" alt="3D модель ПК на Ryzen" auto-rotate camera-controls shadow-intensity="1"></model-viewer>
+    </div>
+</section>
     </main>
 </body>
 </html>
